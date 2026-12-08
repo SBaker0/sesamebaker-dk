@@ -452,6 +452,7 @@ section.s,.brands{padding-block:clamp(48px,6vw,84px)}
  .career ol li .tl-lg~.org{grid-column:2;grid-row:3}
  .career ol li .tl-lg~.scope{grid-column:2;grid-row:4}
 }
+.ai-msg a.ai-link{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}.ai-msg a.ai-link:hover{opacity:.8}
 </style>
 
 <header>
@@ -761,7 +762,8 @@ try{document.querySelectorAll('a[href="Sesame-Baker-CV.pdf"],a[href="Sesame-Bake
                wait:"Tænker…",prev:"Dette er en forhåndsvisning. Når jeg er tilsluttet, svarer jeg ud fra oplysninger, Sesame har godkendt.",err:"Noget gik galt. Skriv venligst til hello@sesamebaker.com."}};
   const L=()=>document.documentElement.lang==="da"?"da":"en";
   let history=[],started=false,busy=false;
-  function add(text,who,cls){const d=document.createElement("div");d.className="ai-msg "+who+(cls?" "+cls:"");d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+  function sbLinkify(d,text){var re=/([\w.+-]+@[\w-]+\.[a-z.]{2,})|((?:https?:\/\/)?(?:www\.)?[a-z0-9-]+\.(?:com|dk|io|org|net)(?:\/[^\s),]*)?)/gi,last=0,m;while((m=re.exec(text))){var s=m[0],trail="";while(/[.,;:!?'"]$/.test(s)){trail=s.slice(-1)+trail;s=s.slice(0,-1);}if(m.index>last)d.appendChild(document.createTextNode(text.slice(last,m.index)));var a=document.createElement("a");a.textContent=s;a.className="ai-link";if(m[1]){a.href="mailto:"+s;}else{a.href=/^https?:/i.test(s)?s:"https://"+s;a.target="_blank";a.rel="noopener";}d.appendChild(a);if(trail)d.appendChild(document.createTextNode(trail));last=m.index+m[0].length;}if(last<text.length)d.appendChild(document.createTextNode(text.slice(last)));}
+function add(text,who,cls){const d=document.createElement("div");d.className="ai-msg "+who+(cls?" "+cls:"");if(who==="bot"&&!cls){sbLinkify(d,text);}else{d.textContent=text;}log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
   function chip(text,fn,cls){const b=document.createElement("button");b.type="button";b.textContent=text;if(cls)b.className=cls;b.addEventListener("click",fn);chips.appendChild(b);}
   function drawChips(){chips.innerHTML="";if(history.length)return;
     if(!role){const l=document.createElement("p");l.className="ai-who";l.textContent=L()==="da"?"Hvem spørger?":"Who's asking?";chips.appendChild(l);
